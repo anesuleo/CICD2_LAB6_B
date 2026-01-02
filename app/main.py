@@ -2,7 +2,7 @@ from fastapi import FastAPI
 import httpx, os
 
 app = FastAPI(title="Service B - Proxy API")
-SERVICE_A_BASE_URL = os.getenv("SERVICE_A_BASE_URL", "http://localhost:8001")
+SERVICE_A_BASE_URL = os.getenv("SERVICE_A_BASE_URL", "http://localhost:8000")
 
 @app.get("/api/proxy-greet")
 def call_service_a(name: str = "world"):
